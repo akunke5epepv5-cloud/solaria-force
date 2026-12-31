@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ENERGIKU: Platform edukasi hemat energi modern untuk sekolah dan hunian cerdas berbasis Green Technology." />
+  <title>ENERGIKU — Smart Energy &amp; Green Future</title>
+
+  <!-- Terapkan tema terang/gelap lebih awal agar tidak berkedip -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('energiku_theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+
+  <!-- Stylesheet utama -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a href="#beranda" class="skip-link">Loncat ke konten utama</a>
+
+  <!-- Lapisan dekoratif ikon bergerak & partikel hijau (diisi oleh js/effects.js) -->
+  <div class="eco-bg-layer" id="ecoBgLayer" aria-hidden="true"></div>
+
+  <!-- ===================================================================
+       NAVBAR MODERN (GLASSMORPHISM & STICKY)
+       =================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-bar">
+      <a href="#beranda" class="brand" aria-label="ENERGIKU Beranda">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+            <path d="M13 8l-3 5h4l-2 4" />
+          </svg>
+        </span>
+        <span class="brand__word">ENERGI<span class="brand__accent">KU</span></span>
+      </a>
+
+      <nav id="navPanel" class="nav-panel" aria-label="Navigasi utama">
+        <ul class="nav-menu" id="navMenu">
+          <li><a class="nav-link active" href="#beranda" data-section="beranda">Beranda</a></li>
+          <li><a class="nav-link" href="#edukasi" data-section="edukasi">Edukasi Energi</a></li>
+          <li><a class="nav-link" href="#smart-school" data-section="smart-school">Smart School</a></li>
+          <li><a class="nav-link" href="#kalkulator" data-section="kalkulator">Kalkulator Energi</a></li>
+          <li><a class="nav-link" href="#tantangan" data-section="tantangan">Kuis</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-label="Ganti mode terang atau gelap"
+          title="Ganti mode terang/gelap"
+        >🌙</button>
+
+        <a href="#kalkulator" class="btn btn--primary nav-cta">
+          Mulai Sekarang <span class="btn__arrow" aria-hidden="true">→</span>
+        </a>
+
+        <button
+          type="button"
+          class="hamburger"
+          id="menuToggle"
+          aria-label="Buka menu navigasi"
+          aria-expanded="false"
+          aria-controls="navPanel"
+        >
+          <span class="hamburger__lines" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =================================================================
+         1. HERO SECTION (BERANDA)
+         ================================================================= -->
+    <section id="beranda" class="hero">
+      <div class="container hero__grid">
+        <div data-reveal>
+          <span class="hero__label">
+            <span class="eyebrow__dot" aria-hidden="true"></span>
+            SMART ENERGY • GREEN FUTURE
+          </span>
+
+          <h1 class="hero__title">
+            Listrik yang Kamu <span class="text-gradient">Hemat Hari Ini</span>,
+            <span class="text-gradient">Bumi Rasakan Besok.</span>
+          </h1>
+
+          <p class="hero__lead">
+            ENERGIKU menghadirkan pengalaman belajar hemat energi yang modern dan interaktif untuk
+            sekolah serta hunian cerdas. Pahami aliran listrik, kenali teknologi IoT ramah
+            lingkungan, dan hitung estimasi pemakaian harianmu dalam satu tempat.
+          </p>
+
+          <div class="hero__cta">
+            <a href="#kalkulator" class="btn btn--primary">
+              Mulai Hitung <span class="btn__arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="#edukasi" class="btn btn--secondary">
+              Jelajahi Materi
+            </a>
+          </div>
+
+          <!-- Statistik ringkas fitur dengan animasi count-up -->
+          <div class="hero__stats" aria-label="Ringkasan fitur interaktif ENERGIKU">
+            <div class="hero-stat">
+              <span class="hero-stat__num" data-count="4">0</span>
+              <span class="hero-stat__label">Fitur Interaktif</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat__num" data-count="12">0</span>
+              <span class="hero-stat__label">Aksi Smart School</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat__num" data-count="7">0</span>
+              <span class="hero-stat__label">Hari Misi Hemat</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat__num" data-count="10">0</span>
+              <span class="hero-stat__label">Soal Kuis Energi</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ilustrasi vector modern Smart School & Smart Home -->
+        <div class="hero__visual" data-reveal style="--reveal-delay: 120ms;">
+          <div class="hero__glow" aria-hidden="true"></div>
+
+          <div class="hero-badge hero-badge--top" aria-hidden="true">
+            <span class="hero-badge__icon">☀️</span>
+            <span>Panel Surya Aktif</span>
+          </div>
+
+          <div class="hero__art">
+            <svg class="hero__svg" viewBox="0 0 560 410" role="img" aria-labelledby="heroSvgTitle heroSvgDesc">
+              <title id="heroSvgTitle">Ilustrasi ENERGIKU: Smart School dan Smart Home Berpanel Surya</title>
+              <desc id="heroSvgDesc">Ilustrasi modern sekolah dan rumah pintar dengan panel surya, matahari bercahaya, planet bumi, sinyal IoT, pohon hijau, dan hamparan rumput.</desc>
+              <defs>
+                <linearGradient id="skyGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" style="stop-color: var(--sky-top);" />
+                  <stop offset="100%" style="stop-color: var(--sky-bottom);" />
+                </linearGradient>
+                <linearGradient id="panelGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#145c3b" />
+                  <stop offset="50%" stop-color="#124a63" />
+                  <stop offset="100%" stop-color="#20a66a" />
+                </linearGradient>
+                <linearGradient id="energyBeam" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#20a66a" stop-opacity="0" />
+                  <stop offset="50%" stop-color="#5ee09e" stop-opacity="0.95" />
+                  <stop offset="100%" stop-color="#ffd23f" stop-opacity="0" />
+                </linearGradient>
+                <clipPath id="earthClip">
+                  <circle cx="118" cy="88" r="36" />
+                </clipPath>
+              </defs>
+
+              <!-- Langit futuristik lembut -->
+              <rect width="560" height="410" rx="20" fill="url(#skyGrad)" />
+
+              <!-- Grid teknologi tipis di langit -->
+              <g stroke="#20a66a" stroke-opacity="0.08" stroke-width="1">
+                <line x1="0" y1="70" x2="560" y2="70" />
+                <line x1="0" y1="140" x2="560" y2="140" />
+                <line x1="0" y1="210" x2="560" y2="210" />
+                <line x1="112" y1="0" x2="112" y2="290" />
+                <line x1="224" y1="0" x2="224" y2="290" />
+                <line x1="336" y1="0" x2="336" y2="290" />
+                <line x1="448" y1="0" x2="448" y2="290" />
+              </g>
+
+              <!-- Bintang halus (muncul saat mode gelap) -->
+              <g style="opacity: var(--star-opacity);" fill="#b9ebd0">
+                <circle cx="48" cy="46" r="2" />
+                <circle cx="204" cy="34" r="1.8" />
+                <circle cx="304" cy="52" r="2.3" />
+                <circle cx="372" cy="30" r="1.7" />
+                <circle cx="516" cy="146" r="2" />
+                <circle cx="36" cy="146" r="1.6" />
+              </g>
+
+              <!-- Matahari modern dengan cincin energi -->
+              <g transform="translate(468, 82)">
+                <circle r="54" style="fill: var(--sun-halo);" />
+                <circle r="40" fill="none" stroke="#ffd23f" stroke-opacity="0.45" stroke-width="1.8" stroke-dasharray="6 6" class="svg-spin-slow" />
+                <g class="svg-spin-slow" stroke="#ffd23f" stroke-width="3.6" stroke-linecap="round">
+                  <line x1="0" y1="-56" x2="0" y2="-45" />
+                  <line x1="0" y1="45" x2="0" y2="56" />
+                  <line x1="-56" y1="0" x2="-45" y2="0" />
+                  <line x1="45" y1="0" x2="56" y2="0" />
+                  <line x1="-40" y1="-40" x2="-32" y2="-32" />
+                  <line x1="32" y1="32" x2="40" y2="40" />
+                  <line x1="-40" y1="40" x2="-32" y2="32" />
+                  <line x1="32" y1="-32" x2="40" y2="-40" />
+                </g>
+                <circle r="28" style="fill: var(--sun-core);" />
+              </g>
+
+              <!-- Jalur energi surya menuju bangunan -->
+              <path d="M158 98 C246 138, 344 122, 420 90" fill="none" stroke="url(#energyBeam)" stroke-width="3" stroke-dasharray="8 8" />
+
+              <!-- Bumi stilasi dengan orbit hijau -->
+              <g class="svg-float">
+                <ellipse cx="118" cy="88" rx="52" ry="18" fill="none" stroke="#20a66a" stroke-opacity="0.35" stroke-width="2" transform="rotate(-14 118 88)" />
+                <circle cx="118" cy="88" r="41" style="fill: var(--green-soft);" />
+                <circle cx="118" cy="88" r="36" style="fill: var(--earth-ocean);" />
+                <g clip-path="url(#earthClip)" style="fill: var(--earth-land);">
+                  <path d="M88 70 C102 60, 120 62, 124 76 C126 84, 112 90, 106 98 C100 106, 86 96, 84 82 Z" />
+                  <path d="M128 84 C140 78, 156 84, 154 98 C152 110, 136 116, 128 108 C120 100, 122 90, 128 84 Z" />
+                  <ellipse cx="114" cy="118" rx="20" ry="9" />
+                </g>
+                <circle cx="106" cy="74" r="11" fill="#ffffff" opacity="0.2" />
+              </g>
+
+              <!-- Awan modern -->
+              <g style="fill: var(--cloud);">
+                <path d="M214 78 h58 a13 13 0 0 0 0 -26 a18 18 0 0 0 -35 -6 a14 14 0 0 0 -23 14 a9 9 0 0 0 0 18 z" />
+                <path d="M358 136 h44 a10 10 0 0 0 0 -20 a14 14 0 0 0 -26 -5 a11 11 0 0 0 -18 11 a7 7 0 0 0 0 14 z" />
+              </g>
+
+              <!-- Sinyal WiFi & IoT node di atas Smart School -->
+              <g class="svg-pulse" transform="translate(184, 174)" fill="none" stroke-width="3" stroke-linecap="round" style="stroke: var(--wifi-color);">
+                <path d="M-24 -10 A30 30 0 0 1 24 -10" />
+                <path d="M-15 -1 A18 18 0 0 1 15 -1" />
+                <circle cx="0" cy="6" r="3" style="fill: var(--wifi-color);" stroke="none" />
+              </g>
+
+              <!-- Sinyal WiFi & IoT node di atas Smart Home -->
+              <g class="svg-pulse" transform="translate(402, 190)" fill="none" stroke-width="3" stroke-linecap="round" style="stroke: var(--wifi-color); animation-delay: 0.9s;">
+                <path d="M-20 -9 A25 25 0 0 1 20 -9" />
+                <path d="M-12 -1 A15 15 0 0 1 12 -1" />
+                <circle cx="0" cy="5" r="2.8" style="fill: var(--wifi-color);" stroke="none" />
+              </g>
+
+              <!-- Jalur konektivitas IoT antarbangunan -->
+              <path d="M214 180 Q294 142 374 192" fill="none" stroke-dasharray="5 6" stroke-width="2.4" style="stroke: var(--wifi-color); opacity: 0.52;" />
+
+              <!-- Bukit rumput belakang -->
+              <path d="M0 322 Q140 272 288 308 T560 292 L560 410 L0 410 Z" style="fill: var(--grass-back);" />
+
+              <!-- Pohon kiri -->
+              <g transform="translate(44, 260)">
+                <rect x="9" y="36" width="10" height="46" rx="4" style="fill: var(--trunk);" />
+                <circle cx="14" cy="24" r="25" style="fill: var(--tree-dark);" />
+                <circle cx="25" cy="18" r="18" style="fill: var(--tree-light);" />
+              </g>
+
+              <!-- Pohon tengah -->
+              <g transform="translate(286, 276)">
+                <rect x="7" y="30" width="8" height="36" rx="3" style="fill: var(--trunk);" />
+                <circle cx="11" cy="20" r="19" style="fill: var(--tree-dark);" />
+                <circle cx="18" cy="14" r="14" style="fill: var(--tree-light);" />
+              </g>
+
+              <!-- GEDUNG SMART SCHOOL -->
+              <g transform="translate(94, 206)">
+                <rect x="10" y="40" width="164" height="94" rx="10" style="fill: var(--building-school); stroke: var(--green-border-strong);" stroke-width="2" />
+                <polygon points="0,44 92,2 184,44" style="fill: var(--roof-school);" />
+                <!-- Panel surya atap kiri -->
+                <g transform="translate(42, 16) rotate(-20 35 10)">
+                  <rect width="46" height="22" rx="4" fill="url(#panelGrad)" style="stroke: var(--panel-line);" stroke-width="1.4" />
+                  <line x1="15" y1="0" x2="15" y2="22" style="stroke: var(--panel-line);" stroke-width="1" />
+                  <line x1="31" y1="0" x2="31" y2="22" style="stroke: var(--panel-line);" stroke-width="1" />
+                  <line x1="0" y1="11" x2="46" y2="11" style="stroke: var(--panel-line);" stroke-width="1" />
+                </g>
+                <!-- Panel surya atap kanan -->
+                <g transform="translate(98, 17) rotate(20 22 10)">
+                  <rect width="46" height="22" rx="4" fill="url(#panelGrad)" style="stroke: var(--panel-line);" stroke-width="1.4" />
+                  <line x1="15" y1="0" x2="15" y2="22" style="stroke: var(--panel-line);" stroke-width="1" />
+                  <line x1="31" y1="0" x2="31" y2="22" style="stroke: var(--panel-line);" stroke-width="1" />
+                  <line x1="0" y1="11" x2="46" y2="11" style="stroke: var(--panel-line);" stroke-width="1" />
+                </g>
+                <!-- Papan nama -->
+                <rect x="50" y="50" width="84" height="18" rx="9" fill="#20a66a" />
+                <text x="92" y="63" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff" font-family="Segoe UI, sans-serif">SMART SCHOOL</text>
+                <!-- Jendela kaca modern -->
+                <g style="fill: var(--window-bg); stroke: var(--roof-school);" stroke-width="1.6">
+                  <rect x="24" y="76" width="24" height="24" rx="5" />
+                  <rect x="56" y="76" width="20" height="24" rx="5" />
+                  <rect x="108" y="76" width="20" height="24" rx="5" />
+                  <rect x="136" y="76" width="24" height="24" rx="5" />
+                </g>
+                <path d="M81 134 V104 A11 11 0 0 1 103 104 V134 Z" style="fill: var(--roof-school);" />
+                <circle cx="98" cy="118" r="2.2" fill="#ffd23f" />
+                <circle cx="72" cy="109" r="3.4" style="fill: var(--window-glow);" />
+                <circle cx="112" cy="109" r="3.4" style="fill: var(--window-glow);" />
+              </g>
+
+              <!-- GEDUNG SMART HOME -->
+              <g transform="translate(332, 222)">
+                <rect x="12" y="42" width="126" height="80" rx="10" style="fill: var(--building-home); stroke: var(--green-border-strong);" stroke-width="2" />
+                <polygon points="0,46 75,4 150,46" style="fill: var(--roof-home);" />
+                <g transform="translate(66, 18) rotate(24 24 10)">
+                  <rect width="48" height="23" rx="4" fill="url(#panelGrad)" style="stroke: var(--panel-line);" stroke-width="1.4" />
+                  <line x1="16" y1="0" x2="16" y2="23" style="stroke: var(--panel-line);" stroke-width="1" />
+                  <line x1="32" y1="0" x2="32" y2="23" style="stroke: var(--panel-line);" stroke-width="1" />
+                  <line x1="0" y1="11.5" x2="48" y2="11.5" style="stroke: var(--panel-line);" stroke-width="1" />
+                </g>
+                <rect x="26" y="62" width="36" height="28" rx="6" style="fill: var(--window-bg); stroke: var(--roof-home);" stroke-width="1.8" />
+                <line x1="44" y1="62" x2="44" y2="90" style="stroke: var(--roof-home);" stroke-width="1.5" />
+                <line x1="26" y1="76" x2="62" y2="76" style="stroke: var(--roof-home);" stroke-width="1.5" />
+                <rect x="86" y="74" width="30" height="48" rx="6" style="fill: var(--roof-home);" />
+                <circle cx="108" cy="99" r="2.2" fill="#ffd23f" />
+                <circle cx="77" cy="84" r="3.4" style="fill: var(--window-glow);" />
+                <!-- Simbol energi kecil di dinding -->
+                <path d="M126 60 l-5 8 h4 l-1 6 l5 -8 h-4 z" fill="#ffd23f" />
+                <circle cx="24" cy="120" r="10" style="fill: var(--tree-dark);" />
+                <circle cx="35" cy="122" r="8" style="fill: var(--tree-light);" />
+              </g>
+
+              <!-- Pohon kanan -->
+              <g transform="translate(494, 270)">
+                <rect x="9" y="34" width="9" height="44" rx="4" style="fill: var(--trunk);" />
+                <circle cx="13" cy="24" r="23" style="fill: var(--tree-dark);" />
+                <circle cx="5" cy="18" r="15" style="fill: var(--tree-light);" />
+              </g>
+
+              <!-- Hamparan rumput depan -->
+              <path d="M0 342 Q145 316 284 338 T560 332 L560 410 L0 410 Z" style="fill: var(--grass-front);" />
+              <path d="M174 340 L200 340 L220 410 L152 410 Z" fill="#ffffff" opacity="0.22" />
+              <path d="M418 342 L440 342 L460 410 L402 410 Z" fill="#ffffff" opacity="0.22" />
+              <circle cx="108" cy="374" r="3.5" fill="#ffd23f" />
+              <circle cx="350" cy="372" r="3.2" fill="#ffd23f" />
+              <circle cx="476" cy="380" r="3" fill="#b9ebd0" />
+            </svg>
+          </div>
+
+          <div class="hero-badge hero-badge--bottom" aria-hidden="true">
+            <span class="hero-badge__icon">⚡</span>
+            <span>IoT &amp; Sensor Cerdas</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         2. KARTU FITUR INTERAKTIF (4 Pilar ENERGIKU)
+         ================================================================= -->
+    <section id="fitur" class="features-strip">
+      <div class="container">
+        <div class="section-head section-head--center" data-reveal>
+          <span class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Fitur Unggulan</span>
+          <h2 class="section-title">Belajar Energi dengan Cara yang <span class="text-gradient">Interaktif</span></h2>
+          <p class="section-desc">
+            Empat alat utama ENERGIKU membantu kamu memahami, menyimulasikan, menghitung, dan
+            membiasakan gaya hidup hemat listrik setiap hari.
+          </p>
+        </div>
+
+        <div class="grid grid--4">
+          <a href="#iot" class="feature-card" data-reveal style="--reveal-delay: 0ms;">
+            <div class="feature-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="2.5" />
+                <path d="M16.2 7.8a6 6 0 0 1 0 8.4" />
+                <path d="M7.8 16.2a6 6 0 0 1 0-8.4" />
+                <path d="M19.1 4.9a10 10 0 0 1 0 14.2" />
+                <path d="M4.9 19.1a10 10 0 0 1 0-14.2" />
+              </svg>
+            </div>
+            <h3>Simulasi IoT Interaktif</h3>
+            <p>Uji cara kerja lampu pintar dengan sensor gerak otomatis dan atur sendiri durasi nyala lampunya.</p>
+            <span class="feature-card__link">Coba simulasi <span>→</span></span>
+          </a>
+
+          <a href="#kalkulator" class="feature-card" data-reveal style="--reveal-delay: 80ms;">
+            <div class="feature-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="2" width="16" height="20" rx="3" />
+                <rect x="8" y="6" width="8" height="4" rx="1" />
+                <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01" />
+              </svg>
+            </div>
+            <h3>Kalkulator kWh &amp; Biaya</h3>
+            <p>Hitung konsumsi bulanan, perkiraan tagihan listrik, emisi CO₂, grafik batang, dan saran hemat.</p>
+            <span class="feature-card__link">Mulai hitung <span>→</span></span>
+          </a>
+
+          <a href="#tantangan" class="feature-card" data-reveal style="--reveal-delay: 160ms;">
+            <div class="feature-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="17" rx="3" />
+                <path d="M8 2v4M16 2v4M3 10h18" />
+                <path d="M9 15l2 2 4-4" />
+              </svg>
+            </div>
+            <h3>Misi Hemat Energi 7 Hari</h3>
+            <p>Bangun kebiasaan ramah lingkungan selangkah demi selangkah dengan progress bar yang tersimpan lokal.</p>
+            <span class="feature-card__link">Ikuti misi <span>→</span></span>
+          </a>
+
+          <a href="#quizCard" class="feature-card" data-reveal style="--reveal-delay: 240ms;">
+            <div class="feature-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M9.5 9.2a2.7 2.7 0 0 1 5.2 1c0 1.8-2.7 2.2-2.7 3.8" />
+                <circle cx="12" cy="17.2" r="0.6" fill="currentColor" />
+              </svg>
+            </div>
+            <h3>Kuis Pengetahuan Energi</h3>
+            <p>Uji wawasan lewat 10 soal pilihan ganda lengkap dengan pembahasan, skor, dan tombol ulangi.</p>
+            <span class="feature-card__link">Mulai kuis <span>→</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         3. EDUKASI ENERGI
+         ================================================================= -->
+    <section id="edukasi" class="section section--alt">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Dasar Pengetahuan</span>
+          <h2 class="section-title">Edukasi <span class="text-gradient">Energi</span></h2>
+          <p class="section-desc">
+            Sebelum mulai menghemat, pahami dulu apa itu energi listrik, bagaimana pemborosan sering
+            terjadi tanpa disadari, dan apa dampaknya bagi kehidupan serta lingkungan.
+          </p>
+        </div>
+
+        <div class="grid grid--3">
+          <article class="card card--hover edu-card" data-reveal style="--reveal-delay: 0ms;">
+            <div class="icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z" />
+              </svg>
+            </div>
+            <h3>Pengertian Energi</h3>
+            <p>
+              Energi adalah kemampuan untuk melakukan usaha atau kerja. Energi listrik menjadi salah
+              satu bentuk energi yang paling mudah diubah menjadi cahaya, gerak, suara, dan panas.
+            </p>
+            <ul class="edu-list">
+              <li>Satuan daya listrik adalah <strong>Watt (W)</strong> atau <strong>kW</strong>.</li>
+              <li>Pemakaian listrik dihitung dalam <strong>kWh</strong> (kilowatt-hour).</li>
+              <li>1 kWh setara perangkat 1.000 W menyala selama 1 jam.</li>
+            </ul>
+          </article>
+
+          <article class="card card--hover edu-card" data-reveal style="--reveal-delay: 90ms;">
+            <div class="icon-badge icon-badge--accent" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 9v4" />
+                <path d="M12 17h.01" />
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+              </svg>
+            </div>
+            <h3>Pemborosan Listrik</h3>
+            <p>
+              Pemborosan terjadi ketika listrik terus mengalir ke perangkat padahal manfaatnya tidak
+              sedang dibutuhkan oleh pengguna.
+            </p>
+            <ul class="edu-list">
+              <li>Lampu dan kipas menyala di ruang kosong atau siang terang.</li>
+              <li>Perangkat dibiarkan dalam mode <em>standby</em> semalaman.</li>
+              <li>AC menyala saat pintu atau jendela kelas terbuka.</li>
+            </ul>
+          </article>
+
+          <article class="card card--hover edu-card" data-reveal style="--reveal-delay: 180ms;">
+            <div class="icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M3.6 9h16.8" />
+                <path d="M3.6 15h16.8" />
+                <path d="M12 3a13.5 13.5 0 0 1 0 18" />
+                <path d="M12 3a13.5 13.5 0 0 0 0 18" />
+              </svg>
+            </div>
+            <h3>Dampaknya</h3>
+            <p>
+              Pemakaian listrik berlebihan memberi beban pada dompet keluarga, anggaran sekolah,
+              hingga kondisi lingkungan sekitar.
+            </p>
+            <ul class="edu-list">
+              <li>Tagihan listrik bulanan membengkak tanpa manfaat tambahan.</li>
+              <li>Sebagian pembangkit masih berbahan bakar fosil yang terbatas.</li>
+              <li>Emisi gas rumah kaca (seperti CO₂) ikut meningkat.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="edu-callout" data-reveal style="--reveal-delay: 120ms;">
+          <span class="edu-callout__icon" aria-hidden="true">💡</span>
+          <p>
+            <strong>Prinsip sederhana:</strong> Cara paling cepat menghemat energi adalah
+            mengurangi pemakaian yang tidak perlu — matikan saat selesai, lalu tingkatkan efisiensi
+            dengan perangkat hemat energi dan otomasi pintar.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         4. SMART SCHOOL (CHECKLIST)
+         ================================================================= -->
+    <section id="smart-school" class="section">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Aksi di Sekolah</span>
+          <h2 class="section-title">Smart <span class="text-gradient">School</span></h2>
+          <p class="section-desc">
+            Gunakan checklist hemat listrik ini sebagai panduan piket harian di ruang kelas maupun
+            laboratorium. Centang setiap langkah yang sudah dilakukan — progres tersimpan otomatis
+            di perangkatmu.
+          </p>
+        </div>
+
+        <div class="school-summary" data-reveal>
+          <div class="school-summary__bar">
+            <div class="school-summary__label">
+              <span>Progres Checklist Sekolah</span>
+              <span id="schoolTotalLabel">0 / 12 selesai</span>
+            </div>
+            <div class="progress" aria-hidden="true">
+              <div class="progress__fill" id="schoolTotalFill"></div>
+            </div>
+          </div>
+          <button type="button" class="btn btn--ghost" id="resetSchoolBtn">Reset Checklist</button>
+        </div>
+
+        <div class="grid grid--2">
+          <div class="card" data-reveal style="--reveal-delay: 0ms;">
+            <div class="checklist-card__head">
+              <div class="checklist-card__title">
+                <span aria-hidden="true" style="font-size:1.35rem;">🏫</span>
+                <h3>Ruang Kelas</h3>
+              </div>
+              <span class="pill-count" id="kelasCount">0 / 6</span>
+            </div>
+            <ul class="checklist" id="checklistKelas"></ul>
+          </div>
+
+          <div class="card" data-reveal style="--reveal-delay: 100ms;">
+            <div class="checklist-card__head">
+              <div class="checklist-card__title">
+                <span aria-hidden="true" style="font-size:1.35rem;">🔬</span>
+                <h3>Laboratorium</h3>
+              </div>
+              <span class="pill-count" id="labCount">0 / 6</span>
+            </div>
+            <ul class="checklist" id="checklistLab"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         5. SMART HOME
+         ================================================================= -->
+    <section id="smart-home" class="section section--alt">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Kebiasaan di Rumah</span>
+          <h2 class="section-title">Smart <span class="text-gradient">Home</span></h2>
+          <p class="section-desc">
+            Langkah kecil di setiap ruangan membantu menjaga kenyamanan keluarga sekaligus menekan
+            pemborosan listrik setiap hari.
+          </p>
+        </div>
+
+        <div class="grid grid--2">
+          <article class="card card--hover home-card" data-reveal style="--reveal-delay: 0ms;">
+            <div class="home-card__top">
+              <div class="icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 18v-6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v6" />
+                  <path d="M2 14h20" />
+                  <path d="M6 10V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3" />
+                </svg>
+              </div>
+              <div>
+                <h3>Kamar Tidur</h3>
+                <span>Nyaman istirahat, hemat semalaman</span>
+              </div>
+            </div>
+            <ul class="tip-list">
+              <li>Buka jendela di pagi hari untuk cahaya dan udara alami.</li>
+              <li>Cabut charger ponsel dan laptop setelah baterai penuh.</li>
+              <li>Atur timer AC atau gunakan kipas angin saat udara sejuk.</li>
+              <li>Gunakan lampu tidur LED berdaya rendah jika diperlukan.</li>
+            </ul>
+          </article>
+
+          <article class="card card--hover home-card" data-reveal style="--reveal-delay: 80ms;">
+            <div class="home-card__top">
+              <div class="icon-badge icon-badge--accent" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="2" width="16" height="20" rx="2" />
+                  <line x1="4" y1="10" x2="20" y2="10" />
+                  <line x1="8" y1="6" x2="8" y2="7" />
+                  <line x1="8" y1="14" x2="8" y2="17" />
+                </svg>
+              </div>
+              <div>
+                <h3>Dapur</h3>
+                <span>Area peralatan berdaya cukup besar</span>
+              </div>
+            </div>
+            <ul class="tip-list">
+              <li>Tutup rapat pintu kulkas dan jangan sering membukanya terlalu lama.</li>
+              <li>Dinginkan makanan panas terlebih dahulu sebelum masuk kulkas.</li>
+              <li>Cabut penanak nasi atau pemanas air saat sudah tidak terpakai.</li>
+              <li>Pilih posisi kulkas agak jauh dari kompor dan sinar matahari langsung.</li>
+            </ul>
+          </article>
+
+          <article class="card card--hover home-card" data-reveal style="--reveal-delay: 160ms;">
+            <div class="home-card__top">
+              <div class="icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="13" rx="2" />
+                  <line x1="8" y1="21" x2="16" y2="21" />
+                  <line x1="12" y1="17" x2="12" y2="21" />
+                </svg>
+              </div>
+              <div>
+                <h3>Ruang Keluarga</h3>
+                <span>Pusat aktivitas bersama di rumah</span>
+              </div>
+            </div>
+            <ul class="tip-list">
+              <li>Matikan TV lewat tombol daya atau stopkontak bila tidak ditonton.</li>
+              <li>Gunakan satu lampu utama yang cukup terang sesuai luas ruangan.</li>
+              <li>Atur kecerahan layar TV agar nyaman dan lebih hemat daya.</li>
+              <li>Bersihkan ventilasi dan filter AC secara berkala agar kerja ringan.</li>
+            </ul>
+          </article>
+
+          <article class="card card--hover home-card" data-reveal style="--reveal-delay: 240ms;">
+            <div class="home-card__top">
+              <div class="icon-badge icon-badge--accent" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 10.5L12 3l9 7.5" />
+                  <path d="M5 10v10h14V10" />
+                  <path d="M9.5 14.5a3.5 3.5 0 0 1 5 0" />
+                  <circle cx="12" cy="17" r="0.8" fill="currentColor" />
+                </svg>
+              </div>
+              <div>
+                <h3>Rumah Pintar</h3>
+                <span>Otomasi sederhana untuk penghematan konsisten</span>
+              </div>
+            </div>
+            <ul class="tip-list">
+              <li>Pasang penjadwal lampu teras agar menyala hanya saat malam.</li>
+              <li>Manfaatkan stopkontak bersaklar untuk memutus beban siaga sekaligus.</li>
+              <li>Gunakan sensor gerak di lorong, garasi, atau kamar mandi.</li>
+              <li>Pantau catatan kWh bulanan agar keluarga tahu progres penghematan.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         6. TEKNOLOGI IoT & SIMULASI LAMPU
+         ================================================================= -->
+    <section id="iot" class="section">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Internet of Things</span>
+          <h2 class="section-title">Teknologi <span class="text-gradient">IoT</span></h2>
+          <p class="section-desc">
+            Perangkat pintar membantu sekolah dan rumah mengatur listrik secara otomatis, sehingga
+            perangkat hanya bekerja saat benar-benar diperlukan.
+          </p>
+        </div>
+
+        <div class="iot-grid">
+          <!-- 1. Smart Lighting -->
+          <article class="card card--hover iot-card" data-reveal style="--reveal-delay: 0ms;">
+            <div class="iot-card__media">
+              <svg viewBox="0 0 320 180" role="img" aria-label="Ilustrasi Smart Lighting dengan lampu LED pintar dan aplikasi peredupan cahaya">
+                <title>Ilustrasi Smart Lighting</title>
+                <defs>
+                  <linearGradient id="iotBg1" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#e7f6ed" />
+                    <stop offset="100%" stop-color="#c9edd9" />
+                  </linearGradient>
+                  <linearGradient id="iotCone1" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ffd23f" stop-opacity="0.58" />
+                    <stop offset="100%" stop-color="#ffd23f" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <rect width="320" height="180" fill="url(#iotBg1)" />
+                <polygon points="104,58 172,58 228,180 48,180" fill="url(#iotCone1)" />
+                <rect x="0" y="150" width="320" height="30" fill="#a7d4ba" />
+                <!-- Lampu gantung LED -->
+                <line x1="138" y1="0" x2="138" y2="34" stroke="#102f24" stroke-width="3.5" />
+                <ellipse cx="138" cy="60" rx="26" ry="11" fill="#fff2a6" />
+                <path d="M104 58 C108 30 124 24 138 24 C152 24 168 30 172 58 Z" fill="#145c3b" />
+                <rect x="128" y="20" width="20" height="8" rx="4" fill="#20a66a" />
+                <!-- Meja kecil -->
+                <rect x="86" y="128" width="104" height="8" rx="4" fill="#145c3b" />
+                <line x1="100" y1="136" x2="96" y2="160" stroke="#102f24" stroke-width="4" stroke-linecap="round" />
+                <line x1="176" y1="136" x2="180" y2="160" stroke="#102f24" stroke-width="4" stroke-linecap="round" />
+                <!-- Kartu kontrol mini / dimmer aplikasi -->
+                <g transform="translate(206, 48)">
+                  <rect width="84" height="88" rx="14" fill="#ffffff" stroke="#145c3b" stroke-width="2" />
+                  <circle cx="42" cy="24" r="11" fill="#ffd23f" />
+                  <rect x="14" y="46" width="56" height="8" rx="4" fill="#dff3e7" />
+                  <rect x="14" y="46" width="34" height="8" rx="4" fill="#20a66a" />
+                  <circle cx="48" cy="50" r="6" fill="#145c3b" />
+                  <rect x="18" y="64" width="48" height="10" rx="5" fill="#145c3b" />
+                </g>
+              </svg>
+            </div>
+            <div class="iot-card__body">
+              <div class="icon-badge iot-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 18h6" />
+                  <path d="M10 22h4" />
+                  <path d="M12 2a7 7 0 0 0-4 12.7c.7.5 1 1.3 1 2.1V17h6v-.2c0-.8.3-1.6 1-2.1A7 7 0 0 0 12 2z" />
+                </svg>
+              </div>
+              <h3 class="iot-card__title">Smart Lighting</h3>
+              <p class="iot-card__desc">Atur jadwal dan tingkat terang lampu LED dari aplikasi sesuai kebutuhan ruangan.</p>
+              <span class="iot-tag">Jadwal &amp; Peredupan</span>
+              <button type="button" class="btn btn--primary iot-card__cta" data-open-iot="lighting">
+                Atur Lampu <span class="btn__arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 2. Sensor Gerak -->
+          <article class="card card--hover iot-card" data-reveal style="--reveal-delay: 80ms;">
+            <div class="iot-card__media">
+              <svg viewBox="0 0 320 180" role="img" aria-label="Ilustrasi Sensor Gerak PIR yang mendeteksi orang dan menyalakan lampu otomatis">
+                <title>Ilustrasi Sensor Gerak PIR</title>
+                <defs>
+                  <linearGradient id="iotBg2" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#e5f5ec" />
+                    <stop offset="100%" stop-color="#c3ead4" />
+                  </linearGradient>
+                </defs>
+                <rect width="320" height="180" fill="url(#iotBg2)" />
+                <rect x="0" y="150" width="320" height="30" fill="#a2d1b6" />
+                <!-- Unit sensor PIR di plafon -->
+                <rect x="116" y="10" width="52" height="26" rx="8" fill="#ffffff" stroke="#145c3b" stroke-width="2.2" />
+                <path d="M128 36 A14 14 0 0 0 156 36 Z" fill="#b9ebd0" stroke="#145c3b" stroke-width="2" />
+                <circle cx="142" cy="22" r="4" fill="#ffd23f" />
+                <!-- Gelombang deteksi sensor -->
+                <g fill="none" stroke="#20a66a" stroke-width="2.5" stroke-linecap="round">
+                  <path d="M122 52 A28 28 0 0 0 162 52" opacity="0.95" />
+                  <path d="M108 66 A46 46 0 0 0 176 66" opacity="0.65" />
+                  <path d="M94 80 A64 64 0 0 0 190 80" opacity="0.38" />
+                </g>
+                <!-- Siluet orang berjalan -->
+                <g fill="#145c3b" transform="translate(152, 82)">
+                  <circle cx="14" cy="10" r="8" />
+                  <path d="M14 22 L12 42 L2 66 M14 22 L18 42 L28 66 M4 32 L26 28" stroke="#145c3b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                </g>
+                <!-- Lampu LED menyala otomatis -->
+                <g transform="translate(242, 0)">
+                  <line x1="0" y1="0" x2="0" y2="28" stroke="#102f24" stroke-width="3" />
+                  <circle cx="0" cy="40" r="16" fill="#ffd23f" opacity="0.36" />
+                  <path d="M-20 40 C-18 22 -8 18 0 18 C8 18 18 22 20 40 Z" fill="#145c3b" />
+                  <ellipse cx="0" cy="40" rx="12" ry="5" fill="#fff2a6" />
+                </g>
+                <!-- Lencana timer -->
+                <rect x="26" y="102" width="66" height="28" rx="14" fill="#102f24" />
+                <text x="59" y="120" text-anchor="middle" fill="#ffd23f" font-size="11" font-weight="800" font-family="Segoe UI, sans-serif">AUTO PIR</text>
+              </svg>
+            </div>
+            <div class="iot-card__body">
+              <div class="icon-badge icon-badge--accent iot-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="2.5" />
+                  <path d="M16.2 7.8a6 6 0 0 1 0 8.4" />
+                  <path d="M7.8 16.2a6 6 0 0 1 0-8.4" />
+                  <path d="M19.1 4.9a10 10 0 0 1 0 14.2" />
+                  <path d="M4.9 19.1a10 10 0 0 1 0-14.2" />
+                </svg>
+              </div>
+              <h3 class="iot-card__title">Sensor Gerak</h3>
+              <p class="iot-card__desc">Sensor PIR mendeteksi gerakan, menyalakan lampu otomatis, lalu memadamkannya saat ruangan sepi.</p>
+              <span class="iot-tag">Otomatisasi Ruang</span>
+              <button type="button" class="btn btn--primary iot-card__cta" data-open-iot="motion">
+                Coba Sensor <span class="btn__arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 3. Smart Plug -->
+          <article class="card card--hover iot-card" data-reveal style="--reveal-delay: 160ms;">
+            <div class="iot-card__media">
+              <svg viewBox="0 0 320 180" role="img" aria-label="Ilustrasi Smart Plug untuk memantau daya dan memutus beban siaga">
+                <title>Ilustrasi Smart Plug</title>
+                <defs>
+                  <linearGradient id="iotBg3" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#e8f7ef" />
+                    <stop offset="100%" stop-color="#c6ecd8" />
+                  </linearGradient>
+                </defs>
+                <rect width="320" height="180" fill="url(#iotBg3)" />
+                <rect x="0" y="150" width="320" height="30" fill="#a7d4ba" />
+                <!-- Kabel dari kanan -->
+                <path d="M188 106 H244 Q264 106 264 128 V154" fill="none" stroke="#102f24" stroke-width="8" stroke-linecap="round" />
+                <!-- Bodi Smart Plug -->
+                <rect x="92" y="34" width="112" height="112" rx="28" fill="#ffffff" stroke="#145c3b" stroke-width="3" />
+                <circle cx="148" cy="84" r="30" fill="#e2f5ea" stroke="#20a66a" stroke-width="3" />
+                <circle cx="137" cy="84" r="6" fill="#102f24" />
+                <circle cx="159" cy="84" r="6" fill="#102f24" />
+                <!-- Tombol power mini dengan aksen kuning -->
+                <circle cx="148" cy="126" r="10" fill="#ffd23f" stroke="#145c3b" stroke-width="2" />
+                <path d="M148 120 v6" stroke="#145c3b" stroke-width="2.2" stroke-linecap="round" />
+                <!-- Sinyal WiFi di atas plug -->
+                <g transform="translate(148, 22)" fill="none" stroke="#20a66a" stroke-width="2.6" stroke-linecap="round">
+                  <path d="M-16 -2 A20 20 0 0 1 16 -2" />
+                  <path d="M-9 4 A11 11 0 0 1 9 4" />
+                </g>
+                <!-- Kartu indikator daya -->
+                <g transform="translate(216, 40)">
+                  <rect width="78" height="46" rx="12" fill="#102f24" />
+                  <text x="39" y="21" text-anchor="middle" fill="#b9ebd0" font-size="9" font-weight="700" font-family="Segoe UI, sans-serif">SIAGA</text>
+                  <text x="39" y="36" text-anchor="middle" fill="#ffd23f" font-size="13" font-weight="800" font-family="Segoe UI, sans-serif">44 → 0 W</text>
+                </g>
+                <!-- Daun kecil di kiri -->
+                <path d="M46 132 C30 118 32 94 58 84 C60 110 58 124 46 132 Z" fill="#20a66a" />
+                <path d="M46 132 L54 96" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.65" />
+              </svg>
+            </div>
+            <div class="iot-card__body">
+              <div class="icon-badge iot-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 3v5" />
+                  <path d="M15 3v5" />
+                  <path d="M6 8h12v4a6 6 0 0 1-12 0V8z" />
+                  <path d="M12 18v3" />
+                </svg>
+              </div>
+              <h3 class="iot-card__title">Smart Plug</h3>
+              <p class="iot-card__desc">Pantau daya, atur jadwal, dan putus aliran perangkat yang sedang siaga.</p>
+              <span class="iot-tag">Kontrol Beban Siaga</span>
+              <button type="button" class="btn btn--primary iot-card__cta" data-open-iot="plug">
+                Kontrol Daya <span class="btn__arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 4. Panel Surya -->
+          <article class="card card--hover iot-card" data-reveal style="--reveal-delay: 240ms;">
+            <div class="iot-card__media">
+              <svg viewBox="0 0 320 180" role="img" aria-label="Ilustrasi Panel Surya di atap bangunan di bawah sinar matahari">
+                <title>Ilustrasi Panel Surya</title>
+                <defs>
+                  <linearGradient id="iotBg4" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#e3f6eb" />
+                    <stop offset="100%" stop-color="#c0e8d2" />
+                  </linearGradient>
+                  <linearGradient id="iotSolarCell" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#145c3b" />
+                    <stop offset="55%" stop-color="#144d63" />
+                    <stop offset="100%" stop-color="#20a66a" />
+                  </linearGradient>
+                </defs>
+                <rect width="320" height="180" fill="url(#iotBg4)" />
+                <!-- Bukit rumput -->
+                <path d="M0 144 Q90 120 180 142 T320 132 L320 180 L0 180 Z" fill="#8fd3ac" />
+                <!-- Matahari -->
+                <g transform="translate(260, 44)">
+                  <circle r="30" fill="#ffd23f" opacity="0.28" />
+                  <circle r="19" fill="#ffd23f" />
+                </g>
+                <!-- Sinar surya ke panel -->
+                <g stroke="#ffd23f" stroke-width="2.4" stroke-dasharray="5 5" stroke-linecap="round">
+                  <line x1="236" y1="56" x2="188" y2="86" />
+                  <line x1="242" y1="68" x2="206" y2="96" />
+                </g>
+                <!-- Rangka & panel surya miring -->
+                <line x1="118" y1="128" x2="118" y2="160" stroke="#102f24" stroke-width="6" stroke-linecap="round" />
+                <line x1="184" y1="128" x2="184" y2="160" stroke="#102f24" stroke-width="6" stroke-linecap="round" />
+                <g transform="translate(68, 66) skewX(-18)">
+                  <rect width="146" height="68" rx="8" fill="url(#iotSolarCell)" stroke="#102f24" stroke-width="3" />
+                  <g stroke="#7ef2d4" stroke-width="1.8" opacity="0.88">
+                    <line x1="36.5" y1="0" x2="36.5" y2="68" />
+                    <line x1="73" y1="0" x2="73" y2="68" />
+                    <line x1="109.5" y1="0" x2="109.5" y2="68" />
+                    <line x1="0" y1="22.6" x2="146" y2="22.6" />
+                    <line x1="0" y1="45.2" x2="146" y2="45.2" />
+                  </g>
+                </g>
+                <!-- Lencana energi bersih -->
+                <rect x="218" y="122" width="76" height="32" rx="16" fill="#102f24" />
+                <text x="256" y="142" text-anchor="middle" fill="#ffd23f" font-size="11" font-weight="800" font-family="Segoe UI, sans-serif">⚡ 450 Wp</text>
+              </svg>
+            </div>
+            <div class="iot-card__body">
+              <div class="icon-badge icon-badge--accent iot-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="5" r="2.5" />
+                  <path d="M4 19l2.5-8h11L20 19H4z" />
+                  <path d="M5.2 15h13.6" />
+                  <path d="M10 11l-.8 8" />
+                  <path d="M14 11l.8 8" />
+                </svg>
+              </div>
+              <h3 class="iot-card__title">Panel Surya</h3>
+              <p class="iot-card__desc">Ubah cahaya matahari menjadi listrik bersih untuk atap sekolah maupun rumah.</p>
+              <span class="iot-tag">Energi Terbarukan</span>
+              <button type="button" class="btn btn--primary iot-card__cta" data-open-iot="solar">
+                Hitung Energi <span class="btn__arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <p class="iot-disclaimer-note">Simulasi, angka bersifat perkiraan.</p>
+
+        <!-- Simulasi Interaktif Smart Room & Lampu Sensor Gerak -->
+        <div class="sim-box" data-reveal>
+          <!-- Kolom Kiri: Ilustrasi Smart Room Modern -->
+          <div class="sim-stage" id="simStage">
+            <div class="sim-stage__pill" id="simStagePill" aria-hidden="true">
+              <span class="sim-stage__dot"></span>
+              <span id="simStagePillText">Lampu Mati • Siaga</span>
+            </div>
+
+            <svg class="sim-svg" viewBox="0 0 640 440" role="img" aria-labelledby="simSvgTitle simSvgDesc">
+              <title id="simSvgTitle">Simulasi Smart Room ENERGIKU dengan Lampu LED Pintar dan Sensor Gerak PIR</title>
+              <desc id="simSvgDesc">Ilustrasi ruangan belajar modern lengkap dengan lampu LED pintar, sensor gerak PIR di plafon, meja belajar dengan laptop dan buku, kursi, jendela, dan tanaman hias ramah lingkungan.</desc>
+              <defs>
+                <!-- Cahaya hangat lampu ketika aktif -->
+                <radialGradient id="smartRoomGlow" cx="50%" cy="18%" r="78%">
+                  <stop offset="0%" stop-color="#fff2a8" stop-opacity="0.88" />
+                  <stop offset="32%" stop-color="#ffd23f" stop-opacity="0.42" />
+                  <stop offset="70%" stop-color="#ffd23f" stop-opacity="0.1" />
+                  <stop offset="100%" stop-color="#ffd23f" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="smartLightCone" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#fff3b0" stop-opacity="0.56" />
+                  <stop offset="55%" stop-color="#ffd23f" stop-opacity="0.18" />
+                  <stop offset="100%" stop-color="#ffd23f" stop-opacity="0" />
+                </linearGradient>
+                <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#eef7f1" />
+                  <stop offset="100%" stop-color="#dceee3" />
+                </linearGradient>
+                <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#c9e0d2" />
+                  <stop offset="100%" stop-color="#a8cab5" />
+                </linearGradient>
+                <linearGradient id="windowSky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#9ad4bf" />
+                  <stop offset="100%" stop-color="#d8f2e6" />
+                </linearGradient>
+                <linearGradient id="deskTopGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#d3b289" />
+                  <stop offset="100%" stop-color="#e3c6a0" />
+                </linearGradient>
+                <linearGradient id="lampShadeGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#1c7a52" />
+                  <stop offset="100%" stop-color="#104730" />
+                </linearGradient>
+                <linearGradient id="potGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#c98055" />
+                  <stop offset="100%" stop-color="#e09a70" />
+                </linearGradient>
+              </defs>
+
+              <!-- Plafon & Dinding Belakang -->
+              <rect width="640" height="440" fill="url(#wallGrad)" />
+              <!-- Dinding plafon atas -->
+              <polygon points="0,0 640,0 610,44 30,44" fill="#d3e8dc" />
+              <!-- Panel kayu ramah lingkungan (vertical eco-slats) di kiri -->
+              <g fill="#c9e2d4" opacity="0.65">
+                <rect x="44" y="44" width="12" height="292" />
+                <rect x="64" y="44" width="12" height="292" />
+                <rect x="84" y="44" width="12" height="292" />
+                <rect x="104" y="44" width="12" height="292" />
+              </g>
+              <!-- List bawah dinding (baseboard) -->
+              <rect x="0" y="324" width="640" height="12" fill="#bdd8c9" />
+              <!-- Lantai modern -->
+              <rect x="0" y="336" width="640" height="104" fill="url(#floorGrad)" />
+              <g stroke="#92b8a1" stroke-width="1.2" opacity="0.55">
+                <line x1="0" y1="364" x2="640" y2="364" />
+                <line x1="0" y1="398" x2="640" y2="398" />
+                <line x1="120" y1="336" x2="60" y2="440" />
+                <line x1="270" y1="336" x2="250" y2="440" />
+                <line x1="420" y1="336" x2="450" y2="440" />
+                <line x1="560" y1="336" x2="610" y2="440" />
+              </g>
+
+              <!-- Karpet minimalis di bawah meja -->
+              <ellipse cx="286" cy="368" rx="180" ry="26" fill="#20a66a" opacity="0.16" />
+
+              <!-- Jendela Besar di Kanan -->
+              <g transform="translate(410, 102)">
+                <rect x="0" y="0" width="154" height="138" rx="14" fill="url(#windowSky)" stroke="#145c3b" stroke-width="5" />
+                <!-- Siluet bukit & daun di luar jendela -->
+                <path d="M4 114 Q46 84 88 106 T150 96 L150 134 L4 134 Z" fill="#63b98e" opacity="0.55" />
+                <circle cx="122" cy="36" r="14" fill="#fff5b8" opacity="0.82" />
+                <!-- Palang jendela -->
+                <line x1="77" y1="2" x2="77" y2="136" stroke="#145c3b" stroke-width="4" />
+                <line x1="2" y1="70" x2="152" y2="70" stroke="#145c3b" stroke-width="4" />
+                <!-- Ambang jendela -->
+                <rect x="-8" y="136" width="170" height="10" rx="5" fill="#145c3b" />
+              </g>
+
+              <!-- Poster Edukasi Hemat Energi di Dinding -->
+              <g transform="translate(154, 126)">
+                <rect x="0" y="0" width="84" height="104" rx="10" fill="#ffffff" stroke="#145c3b" stroke-width="3" />
+                <rect x="9" y="10" width="66" height="58" rx="6" fill="#e2f5ea" />
+                <!-- Ikon daun-petir kecil di poster -->
+                <path d="M42 20 C54 22 58 34 50 46 C44 54 32 54 30 44 C28 34 34 22 42 20 Z" fill="#20a66a" />
+                <path d="M44 28 L37 39 H42 L40 48 L47 36 H42 Z" fill="#ffd23f" />
+                <rect x="14" y="76" width="56" height="6" rx="3" fill="#145c3b" opacity="0.78" />
+                <rect x="22" y="87" width="40" height="5" rx="2.5" fill="#20a66a" opacity="0.6" />
+              </g>
+
+              <!-- Panel Kontrol Smart Wall di Samping Meja -->
+              <g transform="translate(348, 184)">
+                <rect width="34" height="52" rx="8" fill="#102f24" stroke="#5ee09e" stroke-width="1.5" />
+                <rect x="6" y="7" width="22" height="18" rx="4" fill="#184736" />
+                <circle class="sim-panel-led" cx="17" cy="16" r="4" />
+                <rect x="7" y="32" width="20" height="4" rx="2" fill="#4f7c68" />
+                <rect x="7" y="40" width="13" height="4" rx="2" fill="#4f7c68" />
+              </g>
+
+              <!-- Meja Belajar Modern -->
+              <g transform="translate(132, 266)">
+                <!-- Bayangan meja di lantai -->
+                <ellipse cx="144" cy="96" rx="134" ry="12" fill="#102f24" opacity="0.16" />
+                <!-- Kaki meja miring -->
+                <line x1="28" y1="16" x2="18" y2="94" stroke="#5a432d" stroke-width="7" stroke-linecap="round" />
+                <line x1="260" y1="16" x2="270" y2="94" stroke="#5a432d" stroke-width="7" stroke-linecap="round" />
+                <line x1="48" y1="16" x2="44" y2="86" stroke="#75593d" stroke-width="5" stroke-linecap="round" />
+                <line x1="240" y1="16" x2="244" y2="86" stroke="#75593d" stroke-width="5" stroke-linecap="round" />
+                <!-- Laci tipis & daun meja -->
+                <rect x="14" y="12" width="260" height="14" rx="5" fill="#b48d63" />
+                <rect x="0" y="0" width="288" height="14" rx="6" fill="url(#deskTopGrad)" />
+
+                <!-- Laptop terbuka di meja -->
+                <g transform="translate(92, -48)">
+                  <rect x="0" y="0" width="84" height="50" rx="6" fill="#102f24" />
+                  <rect class="sim-laptop-screen" x="5" y="5" width="74" height="40" rx="3" />
+                  <rect x="-12" y="48" width="108" height="6" rx="3" fill="#2c4a3e" />
+                </g>
+
+                <!-- Tumpukan buku di kiri meja -->
+                <rect x="22" y="-12" width="54" height="12" rx="3" fill="#145c3b" />
+                <rect x="26" y="-22" width="46" height="10" rx="3" fill="#20a66a" />
+                <rect x="24" y="-30" width="40" height="8" rx="2.5" fill="#ffd23f" />
+
+                <!-- Cangkir keramik di kanan meja -->
+                <rect x="216" y="-22" width="22" height="22" rx="5" fill="#ffffff" stroke="#145c3b" stroke-width="2" />
+                <path d="M238 -16 a6 6 0 0 1 0 12" fill="none" stroke="#145c3b" stroke-width="2" />
+                <!-- Tanaman meja mini -->
+                <rect x="248" y="-16" width="20" height="16" rx="4" fill="#c98055" />
+                <circle cx="258" cy="-22" r="8" fill="#20a66a" />
+                <circle cx="252" cy="-20" r="6" fill="#145c3b" />
+              </g>
+
+              <!-- Kursi Belajar Minimalis -->
+              <g transform="translate(232, 276)">
+                <rect x="10" y="18" width="46" height="30" rx="10" fill="#145c3b" opacity="0.92" />
+                <rect x="6" y="46" width="54" height="10" rx="5" fill="#20a66a" />
+                <line x1="16" y1="56" x2="10" y2="92" stroke="#102f24" stroke-width="4.5" stroke-linecap="round" />
+                <line x1="50" y1="56" x2="56" y2="92" stroke="#102f24" stroke-width="4.5" stroke-linecap="round" />
+              </g>
+
+              <!-- Tanaman Hias Besar Ramah Lingkungan (Kanan) -->
+              <g transform="translate(502, 240)">
+                <ellipse cx="36" cy="126" rx="34" ry="8" fill="#102f24" opacity="0.16" />
+                <!-- Batang -->
+                <path d="M36 86 Q34 52 20 26 M36 86 Q38 48 52 22 M36 86 Q36 58 36 16" fill="none" stroke="#145c3b" stroke-width="4" stroke-linecap="round" />
+                <!-- Daun-daun rimbun -->
+                <ellipse cx="16" cy="30" rx="18" ry="11" transform="rotate(-32 16 30)" fill="#20a66a" />
+                <ellipse cx="56" cy="24" rx="18" ry="11" transform="rotate(30 56 24)" fill="#145c3b" />
+                <ellipse cx="36" cy="12" rx="17" ry="11" fill="#2ec27e" />
+                <ellipse cx="22" cy="54" rx="15" ry="9" transform="rotate(-22 22 54)" fill="#145c3b" />
+                <ellipse cx="50" cy="50" rx="16" ry="9" transform="rotate(24 50 50)" fill="#20a66a" />
+                <!-- Pot terakota -->
+                <path d="M12 84 H60 L54 124 H18 Z" fill="url(#potGrad)" />
+                <rect x="8" y="76" width="56" height="11" rx="5" fill="#d98c5f" />
+              </g>
+
+              <!-- Rak Kecil di Kiri dengan Mini Hub -->
+              <g transform="translate(36, 286)">
+                <rect x="0" y="0" width="66" height="62" rx="8" fill="#e6f2ea" stroke="#145c3b" stroke-width="2" />
+                <line x1="6" y1="31" x2="60" y2="31" stroke="#b9d9c7" stroke-width="2" />
+                <!-- Mini smart hub -->
+                <rect x="16" y="16" width="34" height="11" rx="5" fill="#102f24" />
+                <circle class="sim-panel-led" cx="33" cy="21.5" r="2.6" />
+                <!-- Buku kecil di bawah -->
+                <rect x="12" y="38" width="10" height="20" rx="2" fill="#20a66a" />
+                <rect x="24" y="42" width="10" height="16" rx="2" fill="#ffd23f" />
+                <rect x="36" y="36" width="12" height="22" rx="2" fill="#145c3b" />
+              </g>
+
+              <!-- Overlay redup ketika lampu MATI (diatur langsung oleh status .is-on) -->
+              <rect class="sim-dim-overlay" width="640" height="440" fill="#071913" pointer-events="none" />
+
+              <!-- Lapisan Cahaya Hangat ketika Lampu MENYALA -->
+              <g class="sim-lamp-glow" pointer-events="none">
+                <polygon points="244,104 328,104 530,440 42,440" fill="url(#smartLightCone)" />
+                <ellipse cx="286" cy="220" rx="290" ry="205" fill="url(#smartRoomGlow)" />
+              </g>
+
+              <!-- GELOMBANG DETEKSI SENSOR GERAK (Hanya aktif saat .is-on) -->
+              <g class="sim-sensor-waves" fill="none" stroke="#5ee09e" stroke-width="2.6" stroke-linecap="round" pointer-events="none">
+                <path class="sim-wave sim-wave--1" d="M356 64 A28 28 0 0 1 404 64" />
+                <path class="sim-wave sim-wave--2" d="M344 74 A46 46 0 0 1 416 74" />
+                <path class="sim-wave sim-wave--3" d="M332 84 A64 64 0 0 1 428 84" />
+              </g>
+
+              <!-- LAMPU LED PINTAR (Plafon Tengah-Kiri) -->
+              <g transform="translate(286, 0)">
+                <line x1="0" y1="0" x2="0" y2="54" stroke="#102f24" stroke-width="4" />
+                <!-- Braket plafon -->
+                <rect x="-18" y="0" width="36" height="10" rx="5" fill="#145c3b" />
+                <!-- Bola / Diffuser LED -->
+                <ellipse class="sim-lamp-bulb" cx="0" cy="96" rx="32" ry="15" />
+                <!-- Kap lampu modern -->
+                <path d="M-46 92 C-42 54, -22 46, 0 46 C22 46, 42 54, 46 92 Z" fill="url(#lampShadeGrad)" stroke="#5ee09e" stroke-width="1.2" />
+                <rect x="-14" y="42" width="28" height="9" rx="4" fill="#20a66a" />
+                <!-- Aksen garis LED tipis -->
+                <path class="sim-lamp-ring" d="M-38 89 Q0 99 38 89" fill="none" stroke-width="3" stroke-linecap="round" />
+              </g>
+
+              <!-- SENSOR GERAK PIR (Jelas terlihat di dekat lampu) -->
+              <g transform="translate(380, 0)">
+                <rect x="-26" y="0" width="52" height="34" rx="10" fill="#ffffff" stroke="#145c3b" stroke-width="2.5" />
+                <!-- Lensa dome PIR -->
+                <path d="M-14 34 A14 14 0 0 0 14 34 Z" fill="#c5e8d5" stroke="#145c3b" stroke-width="2" />
+                <!-- LED indikator sensor -->
+                <circle class="sim-sensor-led" cx="0" cy="18" r="5" />
+                <!-- Tag kecil "SENSOR PIR" -->
+                <rect x="-36" y="46" width="72" height="18" rx="9" fill="#102f24" opacity="0.9" />
+                <text x="0" y="58.5" text-anchor="middle" fill="#b9ebd0" font-size="8.5" font-weight="800" font-family="Segoe UI, sans-serif">SENSOR PIR</text>
+              </g>
+
+              <!-- Garis koneksi tipis antara sensor PIR dan lampu -->
+              <path d="M354 20 H300 V42" fill="none" stroke="#20a66a" stroke-width="2" stroke-dasharray="4 4" />
+            </svg>
+          </div>
+
+          <!-- Kolom Kanan: Panel Kontrol Simulasi -->
+          <div class="sim-controls">
+            <div class="sim-controls__head">
+              <span class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Smart Room Interaktif</span>
+              <h3>Simulasi Lampu Sensor Gerak</h3>
+            </div>
+
+            <!-- A. Pengaturan Durasi Lampu Menyala -->
+            <div class="sim-setting">
+              <label class="sim-setting__label" for="simDurationInput">Atur Durasi Lampu Menyala</label>
+
+              <div class="sim-stepper">
+                <button type="button" class="sim-step-btn" id="simMinusBtn" aria-label="Kurangi durasi 1 detik">−</button>
+                <div class="sim-input-wrap">
+                  <input type="number" id="simDurationInput" min="1" max="300" step="1" value="5" inputmode="numeric" />
+                  <span>detik</span>
+                </div>
+                <button type="button" class="sim-step-btn" id="simPlusBtn" aria-label="Tambah durasi 1 detik">+</button>
+              </div>
+
+              <div class="sim-presets" role="group" aria-label="Pilihan durasi cepat">
+                <button type="button" class="sim-preset" data-seconds="3">3 detik</button>
+                <button type="button" class="sim-preset is-active" data-seconds="5">5 detik</button>
+                <button type="button" class="sim-preset" data-seconds="10">10 detik</button>
+                <button type="button" class="sim-preset" data-seconds="15">15 detik</button>
+                <button type="button" class="sim-preset" data-seconds="30">30 detik</button>
+              </div>
+
+              <p class="sim-error" id="simDurationError" role="alert"></p>
+            </div>
+
+            <!-- C. Kartu Status Simulasi -->
+            <div class="sim-metrics">
+              <div class="sim-metric">
+                <span class="sim-metric__label">Status Sensor</span>
+                <strong class="sim-metric__value" id="simSensorStatus">Siaga</strong>
+              </div>
+              <div class="sim-metric">
+                <span class="sim-metric__label">Status Lampu</span>
+                <strong class="sim-metric__value" id="simLampStatus">Mati</strong>
+              </div>
+              <div class="sim-metric">
+                <span class="sim-metric__label">Durasi Dipilih</span>
+                <strong class="sim-metric__value" id="simSelectedDuration">5 detik</strong>
+              </div>
+              <div class="sim-metric sim-metric--highlight">
+                <span class="sim-metric__label">Sisa Waktu</span>
+                <strong class="sim-metric__value" id="simCountdown">0,0 dtk</strong>
+              </div>
+            </div>
+
+            <!-- Status & Progress Bar Real-Time -->
+            <div class="sim-status" id="simStatus" role="status" aria-live="polite">
+              <span class="sim-dot" aria-hidden="true"></span>
+              <span id="simStatusText">Lampu Mati – Menunggu Gerakan</span>
+            </div>
+
+            <div class="sim-timer">
+              <div class="sim-timer__bar" aria-hidden="true">
+                <div class="sim-timer__fill" id="simTimerFill"></div>
+              </div>
+            </div>
+
+            <!-- Tombol Aksi -->
+            <div class="sim-actions">
+              <button type="button" class="btn btn--primary" id="simMotionBtn">
+                🚶 Simulasikan Gerakan
+              </button>
+              <button type="button" class="btn btn--secondary" id="simResetBtn">
+                ↺ Reset Simulasi
+              </button>
+            </div>
+
+            <!-- Penjelasan Cara Kerja -->
+            <p class="sim-note">
+              <strong>Cara kerja:</strong> Sensor PIR mendeteksi perubahan panas tubuh saat seseorang
+              bergerak di ruangan. Lampu langsung menyala dan mulai hitung mundur sesuai durasi
+              pilihan. Jika ada gerakan baru sebelum habis, timer otomatis diulang agar lampu tidak
+              padam saat ruangan masih digunakan.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         7. KALKULATOR ENERGI
+         ================================================================= -->
+    <section id="kalkulator" class="section section--alt">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Alat Hitung Interaktif</span>
+          <h2 class="section-title">Kalkulator <span class="text-gradient">Energi</span></h2>
+          <p class="section-desc">
+            Hitung perkiraan konsumsi listrik bulanan dari perangkat di rumah atau sekolahmu.
+            Rumus yang digunakan: <code>kWh = (watt × jumlah × jam × hari) / 1000</code>.
+          </p>
+        </div>
+
+        <div class="calc-layout">
+          <div class="card" data-reveal style="--reveal-delay: 0ms;">
+            <h3 style="margin:0 0 16px;font-size:1.2rem;font-weight:800;">Tambah Perangkat</h3>
+            <form id="calcForm" novalidate>
+              <div class="form-grid">
+                <div class="field field--full">
+                  <label for="devicePreset">Pilih perangkat</label>
+                  <select id="devicePreset"></select>
+                  <span class="field__hint">Nilai daya bawaan hanya contoh rata-rata.</span>
+                </div>
+
+                <div class="field field--full" id="customNameWrap" style="display:none;">
+                  <label for="customDeviceName">Nama perangkat kustom</label>
+                  <input type="text" id="customDeviceName" placeholder="Contoh: Proyektor Kelas" maxlength="40" />
+                </div>
+
+                <div class="field">
+                  <label for="wattInput">Daya (Watt)</label>
+                  <input type="number" id="wattInput" min="1" max="10000" step="1" value="12" required />
+                </div>
+
+                <div class="field">
+                  <label for="qtyInput">Jumlah (unit)</label>
+                  <input type="number" id="qtyInput" min="1" max="500" step="1" value="1" required />
+                </div>
+
+                <div class="field">
+                  <label for="hoursInput">Jam per hari (maks. 24)</label>
+                  <input type="number" id="hoursInput" min="0.1" max="24" step="0.5" value="5" required />
+                </div>
+
+                <div class="field">
+                  <label for="daysInput">Hari per bulan</label>
+                  <input type="number" id="daysInput" min="1" max="31" step="1" value="30" required />
+                </div>
+              </div>
+
+              <p class="form-error" id="calcError" role="alert"></p>
+
+              <div class="calc-actions">
+                <button type="submit" class="btn btn--primary">+ Tambah ke Daftar</button>
+                <button type="button" class="btn btn--ghost" id="calcResetBtn">Reset</button>
+              </div>
+            </form>
+
+            <div class="tarif-bar">
+              <div class="field">
+                <label for="tarifInput">Tarif listrik (Rp / kWh)</label>
+                <input type="number" id="tarifInput" min="1" step="0.01" value="1444.70" />
+                <span class="field__hint">Default Rp1.444,70 (contoh, dapat diubah).</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-reveal style="--reveal-delay: 100ms;">
+            <div class="kpi-grid">
+              <div class="kpi">
+                <span class="kpi__label">Total Energi</span>
+                <span class="kpi__value" id="totalKwh">0 kWh</span>
+                <span class="kpi__sub">per bulan</span>
+              </div>
+              <div class="kpi kpi--accent">
+                <span class="kpi__label">Perkiraan Biaya</span>
+                <span class="kpi__value" id="totalCost">Rp0</span>
+                <span class="kpi__sub">sesuai tarif input</span>
+              </div>
+              <div class="kpi">
+                <span class="kpi__label">Estimasi Emisi</span>
+                <span class="kpi__value" id="totalEmission">0 kg CO₂</span>
+                <span class="kpi__sub">0,8 kg CO₂ / kWh</span>
+              </div>
+            </div>
+
+            <div class="chart-wrap">
+              <h4>
+                <span>Grafik Pemakaian per Perangkat</span>
+                <span id="deviceCountLabel" class="pill-count">0 item</span>
+              </h4>
+              <div class="bar-chart" id="barChart"></div>
+            </div>
+
+            <div class="advice-box" id="adviceBox" hidden>
+              <h4>Saran untuk Perangkat Paling Boros</h4>
+              <p id="adviceText"></p>
+            </div>
+
+            <div class="device-list-wrap">
+              <h4>Rincian Daftar Perangkat</h4>
+              <div class="device-table-wrap" id="deviceTableWrap"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         8. TANTANGAN: MISI 7 HARI & KUIS 10 SOAL
+         ================================================================= -->
+    <section id="tantangan" class="section">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Belajar Sambil Beraksi</span>
+          <h2 class="section-title">Tantangan &amp; <span class="text-gradient">Kuis Energi</span></h2>
+          <p class="section-desc">
+            Selesaikan misi hemat energi selama 7 hari (tersimpan di perangkatmu), lalu uji
+            pemahamanmu lewat kuis 10 soal pilihan ganda lengkap dengan penjelasannya.
+          </p>
+        </div>
+
+        <div class="challenge-grid">
+          <div class="card" data-reveal style="--reveal-delay: 0ms;">
+            <div class="mission-header">
+              <h3>Misi 7 Hari Hemat Listrik</h3>
+              <button type="button" class="btn btn--ghost" id="resetMissionBtn">Reset</button>
+            </div>
+
+            <div class="mission-progress-meta">
+              <span id="missionText">0 dari 7 hari selesai</span>
+              <span id="missionPercent">0%</span>
+            </div>
+            <div class="progress" aria-hidden="true">
+              <div class="progress__fill" id="missionFill"></div>
+            </div>
+
+            <ul class="mission-list" id="missionList"></ul>
+
+            <div class="mission-banner" id="missionBanner" role="status">
+              🎉 Luar biasa! Kamu telah menyelesaikan seluruh misi 7 hari ENERGIKU. Teruskan kebiasaan baik ini!
+            </div>
+          </div>
+
+          <div class="card" id="quizCard" data-reveal style="--reveal-delay: 100ms;">
+            <div class="quiz-top">
+              <h3>Kuis 10 Soal</h3>
+              <span class="pill-count" id="quizScoreBadge">Skor: 0 / 10</span>
+            </div>
+
+            <div class="mission-progress-meta">
+              <span id="quizStepText">Soal 1 dari 10</span>
+              <span id="quizAnsweredText">0 terjawab</span>
+            </div>
+            <div class="progress" aria-hidden="true">
+              <div class="progress__fill" id="quizProgressFill"></div>
+            </div>
+
+            <div id="quizBody"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================
+       FOOTER: SUMBER DAN ASUMSI
+       =================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <span class="brand__mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                <path d="M13 8l-3 5h4l-2 4" />
+              </svg>
+            </span>
+            <span>ENERGI<span class="brand__accent">KU</span></span>
+          </div>
+          <p class="footer-note">
+            Platform edukasi hemat energi untuk sekolah dan hunian cerdas bernuansa Green
+            Technology. Berjalan murni dengan HTML, CSS, dan JavaScript tanpa koneksi internet.
+          </p>
+          <div class="footer-links">
+            <a href="#beranda">Beranda</a>
+            <a href="#edukasi">Edukasi</a>
+            <a href="#smart-school">Smart School</a>
+            <a href="#smart-home">Smart Home</a>
+            <a href="#iot">Teknologi IoT</a>
+            <a href="#kalkulator">Kalkulator</a>
+            <a href="#tantangan">Kuis</a>
+          </div>
+        </div>
+
+        <div class="assumptions">
+          <h3>Sumber dan asumsi</h3>
+          <ul>
+            <li>
+              <strong>Asal tarif default (Rp1.444,70 / kWh):</strong> Nilai awal pada kalkulator
+              digunakan sebagai contoh tarif simulasi listrik rumah tangga nonsubsidi golongan umum
+              di Indonesia. Tarif riil dapat berbeda menurut golongan daya, jenis pelanggan (rumah
+              atau sekolah), dan kebijakan yang berlaku — silakan ubah angka tarif di kalkulator
+              sesuai tagihan Anda.
+            </li>
+            <li>
+              <strong>Daya perangkat (Watt):</strong> Daftar perangkat bawaan pada kalkulator hanya
+              berisi contoh perkiraan daya. Daya aktual bergantung pada merek, tipe, kapasitas, usia,
+              dan mode kerja perangkat; periksa label spesifikasi pada alat asli untuk hasil yang
+              lebih tepat.
+            </li>
+            <li>
+              <strong>Emisi karbon (0,8 kg CO₂ per kWh):</strong> Angka ini merupakan perkiraan
+              edukatif sederhana untuk memberi gambaran dampak lingkungan dari pemakaian listrik.
+              Nilai faktor emisi sebenarnya berbeda-beda mengikuti bauran pembangkit listrik di
+              setiap wilayah dan tahun.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 ENERGIKU — Smart Energy &amp; Green Future</span>
+        <span>Data checklist, tema, &amp; misi disimpan lokal di browser Anda.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Fitur Interaktif Teknologi IoT -->
+  <div class="iot-modal" id="iotModal" role="dialog" aria-modal="true" aria-labelledby="iotModalTitle" hidden>
+    <div class="iot-modal__backdrop" data-close-modal="true"></div>
+    <div class="iot-modal__dialog" role="document">
+      <div class="iot-modal__head">
+        <div>
+          <span class="iot-modal__badge" id="iotModalBadge">Simulasi IoT</span>
+          <h3 class="iot-modal__title" id="iotModalTitle">Fitur IoT</h3>
+        </div>
+        <button type="button" class="iot-modal__close" id="iotModalClose" aria-label="Tutup jendela">×</button>
+      </div>
+      <div class="iot-modal__body" id="iotModalBody"></div>
+      <div class="iot-modal__foot">
+        <span class="iot-modal__disclaimer">Simulasi, angka bersifat perkiraan.</span>
+        <button type="button" class="btn btn--secondary btn--sm" data-close-modal="true">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tombol kembali ke atas -->
+  <button type="button" class="back-top" id="backTopBtn" aria-label="Kembali ke atas">
+    ↑ Ke atas
+  </button>
+
+  <!-- Skrip utama (defer, aman dibuka langsung lewat file://) -->
+  <script src="script.js" defer></script>
+</body>
+</html>
